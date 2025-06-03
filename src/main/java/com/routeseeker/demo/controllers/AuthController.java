@@ -87,7 +87,7 @@ public class AuthController {
             Map<String, Object> responseBody = new HashMap<>();
             responseBody.put("id", created.getId());
             responseBody.put("username", created.getUsername());
-            responseBody.put("roles", created.getRoles());
+            responseBody.put("role", created.getRole());
 
             return ResponseEntity.status(HttpStatus.CREATED).body(responseBody);
         } catch (IllegalArgumentException ex) {
