@@ -42,7 +42,7 @@ public class UserService {
         newUser.setPassword(encodedPass);
 
         // implicit role
-        newUser.setRoles("ROLE_USER");
+        newUser.setRole("ROLE_USER");
 
         return userRepository.save(newUser);
     }

@@ -3,12 +3,13 @@
 CREATE TABLE IF NOT EXISTS users
 (
     id             SERIAL,
-    nickname       VARCHAR(50) NOT NULL,
+    username       VARCHAR(50) NOT NULL,
+    password       VARCHAR(256) NOT NULL,
     total_distance NUMERIC(12, 2)       DEFAULT 0,
     created_at     DATE        NOT NULL DEFAULT NOW(),
     role           VARCHAR(20) NOT NULL DEFAULT 'USER',
     CONSTRAINT pk_users PRIMARY KEY (id),
-    CONSTRAINT uq_users_nickname UNIQUE (nickname)
+    CONSTRAINT uq_users_nickname UNIQUE (username)
 );
 
 CREATE TABLE IF NOT EXISTS cities
@@ -120,7 +121,7 @@ CREATE OR REPLACE FUNCTION trg_workout_update_user_leaderboard()
 '
     LANGUAGE plpgsql;
 
-CREATE TRIGGER trg_workout_after_insert
+CREATE OR REPLACE TRIGGER trg_workout_after_insert
     AFTER INSERT
     ON workout
     FOR EACH ROW

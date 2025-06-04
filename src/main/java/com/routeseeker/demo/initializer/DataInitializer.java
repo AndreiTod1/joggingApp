@@ -5,6 +5,8 @@ import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Component;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.List;
 import java.util.Map;
 
@@ -20,10 +22,7 @@ public class DataInitializer implements CommandLineRunner {
     @Override
     @Transactional
     public void run(String... args) throws Exception {
-        List<Map<String, Object>> cities = jdbc.queryForList(
-                "SELECT id, name FROM cities WHERE name IN (?, ?, ?, ?)",
-                "Bucharest", "Cluj-Napoca", "Timisoara", "Iași"
-        );
+        List<Map<String, Object>> cities = jdbc.queryForList("SELECT id, name FROM cities WHERE name IN (?, ?, ?, ?)", "Bucharest", "Cluj-Napoca", "Timisoara", "Iași");
 
         for (Map<String, Object> row : cities) {
             Integer cityId = (Integer) row.get("id");
@@ -51,58 +50,65 @@ public class DataInitializer implements CommandLineRunner {
                     continue;
             }
 
-            for (int i = 1; i <= 200; i++) {
+            for (int i = 1; i <= 5; i++) {
                 double latNoise = (Math.random() - 0.5) * 0.09;
                 double lngNoise = (Math.random() - 0.5) * 0.09;
                 String locName = cityName + " Loc " + i;
 
-                jdbc.update(
-                        "INSERT INTO locations(name, city_id, latitude, longitude) " +
-                                "VALUES (?, ?, ?, ?) ON CONFLICT DO NOTHING",
-                        locName, cityId, baseLat + latNoise, baseLng + lngNoise
-                );
+                jdbc.update("INSERT INTO locations(name, city_id, latitude, longitude) " + "VALUES (?, ?, ?, ?) ON CONFLICT DO NOTHING", locName, cityId, baseLat + latNoise, baseLng + lngNoise);
             }
         }
 
-        jdbc.update(
-                "INSERT INTO graph_node(location_id) " +
-                        "SELECT id FROM locations ON CONFLICT DO NOTHING"
-        );
+        jdbc.update("INSERT INTO graph_node(location_id) " + "SELECT id FROM locations ON CONFLICT DO NOTHING");
 
         for (Map<String, Object> row : cities) {
             Integer cityId = (Integer) row.get("id");
 
-            List<Map<String, Object>> locs = jdbc.queryForList(
-                    "SELECT id, latitude, longitude FROM locations WHERE city_id = ? ORDER BY id",
-                    cityId
-            );
+            List<Map<String, Object>> locs = jdbc.queryForList("SELECT id, latitude, longitude FROM locations WHERE city_id = ? ORDER BY id", cityId);
 
-            Integer prevId = null;
-            double prevLat = 0, prevLng = 0;
+            int K = 8;
 
-            for (Map<String, Object> loc : locs) {
-                Integer curId = (Integer) loc.get("id");
-                Double curLat = ((java.math.BigDecimal) loc.get("latitude")).doubleValue();
-                Double curLng = ((java.math.BigDecimal) loc.get("longitude")).doubleValue();
+            for (int i = 0; i < locs.size(); i++) {
+                Map<String, Object> locA = locs.get(i);
+                int idA = (Integer) locA.get("id");
+                double latA = ((java.math.BigDecimal) locA.get("latitude")).doubleValue();
+                double lngA = ((java.math.BigDecimal) locA.get("longitude")).doubleValue();
 
-                if (prevId != null) {
-                    double dLat = curLat - prevLat;
-                    double dLng = (curLng - prevLng) * Math.cos(Math.toRadians(curLat));
-                    double distM = 111320 * Math.sqrt(dLat * dLat + dLng * dLng);
+                List<Pair<Integer, Double>> distances = new ArrayList<>();
 
-                    int src = Math.min(prevId, curId);
-                    int tgt = Math.max(prevId, curId);
-                    jdbc.update(
-                            "INSERT INTO graph_edge(source_id, target_id, distance) " +
-                                    "VALUES (?, ?, ?) ON CONFLICT DO NOTHING",
-                            src, tgt, distM
-                    );
+                for (int j = 0; j < locs.size(); j++) {
+                    if (i == j) continue;
+                    Map<String, Object> locB = locs.get(j);
+                    int idB = (Integer) locB.get("id");
+                    double latB = ((java.math.BigDecimal) locB.get("latitude")).doubleValue();
+                    double lngB = ((java.math.BigDecimal) locB.get("longitude")).doubleValue();
+
+                    // Haversine
+                    double dLat = Math.toRadians(latB - latA);
+                    double dLng = Math.toRadians(lngB - lngA);
+                    double a = Math.sin(dLat / 2) * Math.sin(dLat / 2) + Math.cos(Math.toRadians(latA)) * Math.cos(Math.toRadians(latB)) * Math.sin(dLng / 2) * Math.sin(dLng / 2);
+                    double c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+                    double earthRadius = 6_371_000;
+                    double distM = earthRadius * c;
+
+                    distances.add(new Pair<>(idB, distM));
                 }
 
-                prevId = curId;
-                prevLat = curLat;
-                prevLng = curLng;
+                distances.sort(Comparator.comparingDouble(Pair::value));
+                var filteredDistances = distances.stream().filter(pair -> pair.value() <= 500 && pair.value() >= 200).toList();
+
+                // take only k neighbors
+                int limit = Math.min(K, filteredDistances.size());
+                for (int idx = 0; idx < limit; idx++) {
+                    int idB = filteredDistances.get(idx).key();
+                    double dist = filteredDistances.get(idx).value();
+
+                    int src = Math.min(idA, idB);
+                    int tgt = Math.max(idA, idB);
+                    jdbc.update("INSERT INTO graph_edge(source_id, target_id, distance) " + "VALUES (?, ?, ?) ON CONFLICT DO NOTHING", src, tgt, dist);
+                }
             }
+
         }
     }
 }

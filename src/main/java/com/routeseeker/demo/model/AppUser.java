@@ -23,15 +23,15 @@ public class AppUser {
     private String password;
 
     @Column(nullable = true)
-    private String roles; // ex: "ROLE_ADMIN,ROLE_USER"
+    private String role; // ex: "ROLE_ADMIN,ROLE_USER"
 
 
     public AppUser() {}
 
-    public AppUser(String username, String password, String roles) {
+    public AppUser(String username, String password, String role) {
         this.username = username;
         this.password = password;
-        this.roles = roles;
+        this.role = role;
     }
 
     public Long getId() {
@@ -58,12 +58,12 @@ public class AppUser {
         this.password = password;
     }
 
-    public String getRoles() {
-        return roles;
+    public String getRole() {
+        return role;
     }
 
-    public void setRoles(String roles) {
-        this.roles = roles;
+    public void setRole(String role) {
+        this.role = role;
     }
 }
 
