@@ -7,6 +7,7 @@ public class LoginResponse {
     private final Long userId;
 
     public LoginResponse(String jwtToken, Long userId) {
+        System.out.println("JWT Token: " + jwtToken);
         this.jwtToken = jwtToken;
         this.userId = userId;
     }
