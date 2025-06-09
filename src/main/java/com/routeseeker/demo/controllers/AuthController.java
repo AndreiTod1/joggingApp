@@ -55,7 +55,10 @@ public class AuthController {
         final UserDetails userDetails = userDetailsService.loadUserByUsername(authenticationRequest.getUsername());
         final String token = jwtUtil.generateToken(userDetails);
 
-        return ResponseEntity.ok(new LoginResponse(token));
+        AppUser appUser = userService.findByUsername(authenticationRequest.getUsername());
+        Long userId = appUser.getId();
+
+        return ResponseEntity.ok(new LoginResponse(token,userId));
     }
 
     private void authenticate(String username, String password) throws Exception {
