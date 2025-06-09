@@ -9,7 +9,7 @@ import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
 import java.util.Map;
-
+/*
 @Component
 public class DataInitializer implements CommandLineRunner {
 
@@ -50,7 +50,7 @@ public class DataInitializer implements CommandLineRunner {
                     continue;
             }
 
-            for (int i = 1; i <= 5; i++) {
+            for (int i = 1; i <= 200; i++) {
                 double latNoise = (Math.random() - 0.5) * 0.09;
                 double lngNoise = (Math.random() - 0.5) * 0.09;
                 String locName = cityName + " Loc " + i;
@@ -71,8 +71,8 @@ public class DataInitializer implements CommandLineRunner {
             for (int i = 0; i < locs.size(); i++) {
                 Map<String, Object> locA = locs.get(i);
                 int idA = (Integer) locA.get("id");
-                double latA = ((java.math.BigDecimal) locA.get("latitude")).doubleValue();
-                double lngA = ((java.math.BigDecimal) locA.get("longitude")).doubleValue();
+                double latA = (double)locA.get("latitude");
+                double lngA = (double)locA.get("longitude");
 
                 List<Pair<Integer, Double>> distances = new ArrayList<>();
 
@@ -80,8 +80,8 @@ public class DataInitializer implements CommandLineRunner {
                     if (i == j) continue;
                     Map<String, Object> locB = locs.get(j);
                     int idB = (Integer) locB.get("id");
-                    double latB = ((java.math.BigDecimal) locB.get("latitude")).doubleValue();
-                    double lngB = ((java.math.BigDecimal) locB.get("longitude")).doubleValue();
+                    double latB = (double)locB.get("latitude");
+                    double lngB = (double)locB.get("longitude");
 
                     // Haversine
                     double dLat = Math.toRadians(latB - latA);
@@ -112,3 +112,4 @@ public class DataInitializer implements CommandLineRunner {
         }
     }
 }
+*/

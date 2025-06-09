@@ -1,13 +1,17 @@
 package com.routeseeker.demo.controllers;
 
 import com.routeseeker.demo.dto.Cycle;
-import com.routeseeker.demo.graph.GraphService;
+import com.routeseeker.demo.service.GraphService;
+import com.routeseeker.demo.service.LocationService;
+import com.routeseeker.demo.model.Location;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.math.BigDecimal;
+import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 import java.util.stream.Collectors;
 
 @RestController
@@ -15,10 +19,12 @@ import java.util.stream.Collectors;
 public class GraphController {
 
     private final GraphService graphService;
+    private final LocationService locationService;
 
     @Autowired
-    public GraphController(GraphService graphService) {
+    public GraphController(GraphService graphService, LocationService locationService) {
         this.graphService = graphService;
+        this.locationService = locationService;
     }
 
     /**
@@ -33,8 +39,12 @@ public class GraphController {
             return ResponseEntity.badRequest().body("Distance must be > 0.");
         }
 
-        List<List<Long>> rawCycles = graphService.findCyclesByTotalDistance(distance);
-        List<Cycle> result = rawCycles.stream().map(Cycle::new).collect(Collectors.toList());
+        Map<List<Long>,Double> rawCyclesMap = graphService.findCyclesByTotalDistance(distance);
+        List<List<Long>> rawCycles =new ArrayList<>(rawCyclesMap.keySet());
+
+        List<Cycle> result = rawCycles.stream()
+                .map(nodeIds -> new Cycle(nodeIds,locationService.findAllLocationsByIdList(nodeIds).stream().map(Location::getName).collect(Collectors.toList()),rawCyclesMap.get(nodeIds)))
+                .collect(Collectors.toList());
 
         return ResponseEntity.ok(result);
     }
