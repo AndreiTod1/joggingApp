@@ -12,17 +12,18 @@ public class AppUser {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Column(name = "id")
     private Long id;
 
     // username column
-    @Column(nullable = false, unique = true)
+    @Column(name = "username",nullable = false, unique = true)
     private String username;
 
     // password column (bcrypt)
-    @Column(nullable = false)
+    @Column(name = "password",nullable = false)
     private String password;
 
-    @Column(nullable = true)
+    @Column(name ="role" ,nullable = true)
     private String role; // ex: "ROLE_ADMIN,ROLE_USER"
 
 

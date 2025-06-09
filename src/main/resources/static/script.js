@@ -101,6 +101,9 @@ async function handleLogin(e) {
         }
 
         const data = await response.json();
+
+        console.log(data);
+
         const token = data.token;
         const userId = data.userId;
 
@@ -355,6 +358,7 @@ async function generateRoutes() {
         }
 
         const cycleList = await response.json();
+        console.log(cycleList);
 
         if (!Array.isArray(cycleList) || cycleList.length === 0) {
             showToast('Info', 'Nu s-a găsit nicio rută pentru parametrii dați.', 'info');
@@ -364,7 +368,7 @@ async function generateRoutes() {
         }
 
         generatedRoutes = cycleList.map(cycleData => {
-            const pathIds = Array.isArray(cycleData.path) ? cycleData.path : [];
+            const pathIds = Array.isArray(cycleData.nodeIds) ? cycleData.nodeIds : [];
             const locationsList = Array.isArray(cycleData.locationNames) ? cycleData.locationNames : [];
             totalDistance = typeof cycleData.totalDistance === 'number' ? cycleData.totalDistance : 0;
 
@@ -532,6 +536,7 @@ function saveRoute(route) {
         showToast('Eroare', 'Trebuie să fii autentificat ca să salvezi ruta.', 'error');
         return;
     }
+    console.log(savedCurrentUser);
 
     if (!Array.isArray(route.path) || route.path.length === 0) {
         showToast('Eroare', 'Nu există un traseu de salvat (path invalid).', 'error');
@@ -545,7 +550,7 @@ function saveRoute(route) {
         path: route.path
     };
 
-    fetch('http://localhost:3000/api/routes', {
+    fetch('http://localhost:3001/api/routes', {
         method: 'POST',
         headers: {
             'Content-Type': 'application/json',
@@ -577,7 +582,7 @@ async function loadSavedRoutes() {
     }
 
     try {
-        const routesResponse = await fetch('http://localhost:3000/api/routes', {
+        const routesResponse = await fetch('http://localhost:3001/api/routes', {
             method: 'GET',
             headers: {
                 'Content-Type': 'application/json',
@@ -682,7 +687,7 @@ function deleteRoute(routeId) {
         return;
     }
 
-    fetch(`http://localhost:3000/api/routes/${routeId}`, {
+    fetch(`http://localhost:3001/api/routes/${routeId}`, {
         method: 'DELETE',
         headers: { 'Authorization': `Bearer ${savedCurrentUser.token}` }
     })
