@@ -623,7 +623,7 @@ async function loadSavedRoutes() {
             totalDistance = savedRoutes.reduce((sum, r) => sum + r.totalLength, 0);
         }
 
-        const workoutResponse = await fetch(`http://localhost:3000/api/workouts/user`, {
+        const workoutResponse = await fetch(`http://localhost:3001/api/workouts/user`, {
             method: 'GET',
             headers: {
                 'Content-Type': 'application/json',
