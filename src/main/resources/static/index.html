@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jogging App</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div id="app">
+    <!-- Login Form -->
+    <div id="loginPage" class="page active">
+        <div class="container">
+            <div class="card">
+                <div class="card-header">
+                    <h1>Jogging App - Login</h1>
+                </div>
+                <div class="card-content">
+                    <form id="loginForm">
+                        <div class="form-group">
+                            <input type="text" id="loginUsername" placeholder="Username" required>
+                        </div>
+                        <div class="form-group">
+                            <input type="password" id="loginPassword" placeholder="Parolă" required>
+                        </div>
+                        <button type="submit" class="btn btn-primary">Login</button>
+                    </form>
+                    <div class="form-footer">
+                        <button id="switchToRegister" class="btn btn-link">
+                            Nu ai cont? Înregistrează-te aici
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Register Form -->
+    <div id="registerPage" class="page">
+        <div class="container">
+            <div class="card">
+                <div class="card-header">
+                    <h1>Jogging App - Register</h1>
+                </div>
+                <div class="card-content">
+                    <form id="registerForm">
+                        <div class="form-group">
+                            <input type="text" id="registerName" placeholder="Nume complet" required>
+                        </div>
+                        <div class="form-group">
+                            <input type="password" id="registerPassword" placeholder="Parolă" required>
+                        </div>
+                        <button type="submit" class="btn btn-success">Înregistrează-te</button>
+                    </form>
+                    <div class="form-footer">
+                        <button id="switchToLogin" class="btn btn-link">
+                            Ai deja cont? Login aici
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Dashboard -->
+    <div id="dashboardPage" class="page">
+        <div class="container">
+            <!-- Header -->
+            <div class="header">
+                <h1 id="welcomeMessage">Bine ai venit!</h1>
+                <div class="header-buttons">
+                    <button id="goToLeaderboard" class="btn btn-outline-primary">
+                        Leaderboard 🏆
+                    </button>
+                    <button id="goToSavedRoutes" class="btn btn-outline-success">
+                        Rutele Mele Salvate
+                    </button>
+                    <button id="logoutBtn" class="btn btn-outline-danger">
+                        Logout
+                    </button>
+                </div>
+            </div>
+
+            <!-- Route Generator -->
+            <div class="card">
+                <div class="card-header">
+                    <h2>Generează Rute de Alergare</h2>
+                </div>
+                <div class="card-content">
+                    <div class="form-column">
+                        <div class="form-group flex-1">
+                            <label for="citySelect">Selectează orașul:</label>
+                            <select id="citySelect" class="form-select" required>
+                                <option value="">Se încarcă orașele...</option>
+                            </select>
+                        </div>
+                        <div class="form-group flex-1">
+                            <label for="distanceInput">Distanța dorită (m):</label>
+                            <input type="number" id="distanceInput" min="1" step="0.5" placeholder="ex: 5">
+                        </div>
+                        <button id="generateRoutes" class="btn btn-success">
+                            Generează Rute
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Generated Routes -->
+            <div id="generatedRoutesSection" class="hidden">
+                <h2 id="routesTitle">Rute Generate</h2>
+                <div id="routesGrid" class="routes-grid"></div>
+            </div>
+
+            <!-- Empty State -->
+            <div id="emptyState" class="empty-state">
+                <p>Selectați un oraș, introduceți o distanță și generați rute pentru a începe!</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Leaderboard -->
+    <div id="leaderboardPage" class="page">
+        <div class="container">
+            <!-- Header -->
+            <div class="header">
+                <h1>🏆 Leaderboard</h1>
+                <div class="header-buttons">
+                    <button id="backToDashboardFromLeaderboard" class="btn btn-outline-primary">
+                        ← Înapoi la Dashboard
+                    </button>
+                    <button id="refreshLeaderboard" class="btn btn-outline-success">
+                        🔄 Actualizează
+                    </button>
+                    <button id="logoutBtn3" class="btn btn-outline-danger">
+                        Logout
+                    </button>
+                </div>
+            </div>
+
+            <!-- Leaderboard Content -->
+            <div class="card">
+                <div class="card-header">
+                    <h2>Top Alergători</h2>
+                    <div class="leaderboard-info">
+                        <span id="lastUpdated">Ultima actualizare: Se încarcă...</span>
+                    </div>
+                </div>
+                <div class="card-content">
+                    <div id="leaderboardTable" class="leaderboard-table">
+                        <div class="leaderboard-loading">
+                            <div class="loading-spinner"></div>
+                            <p>Se încarcă leaderboard-ul...</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Saved Routes -->
+    <div id="savedRoutesPage" class="page">
+        <div class="container">
+            <!-- Header -->
+            <div class="header">
+                <h1>Rutele Mele</h1>
+                <div class="header-buttons">
+                    <button id="backToDashboard" class="btn btn-outline-primary">
+                        ← Înapoi la Dashboard
+                    </button>
+                    <button id="goToWorkoutHistory" class="btn btn-outline-info">
+                        📊 Istoric Antrenamente
+                    </button>
+                    <button id="logoutBtn2" class="btn btn-outline-danger">
+                        Logout
+                    </button>
+                </div>
+            </div>
+
+            <!-- Stats -->
+            <div class="card">
+                <div class="card-content">
+                    <div class="stats-grid">
+                        <div class="stat">
+                            <div class="stat-value" id="totalRoutes">0</div>
+                            <div class="stat-label">Rute Salvate</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-value" id="totalDistance">0</div>
+                            <div class="stat-label">Total M</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-value" id="totalWorkouts">0</div>
+                            <div class="stat-label">Workouts Completate</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Saved Routes List -->
+            <div id="savedRoutesGrid" class="routes-grid"></div>
+
+            <!-- Empty State for Saved Routes -->
+            <div id="savedEmptyState" class="empty-state hidden">
+                <p>Nu ai încă rute salvate.</p>
+                <button id="generateFirstRoute" class="btn btn-primary">
+                    Generează Prima Ta Rută
+                </button>
+            </div>
+        </div>
+    </div>
+
+<!-- Workout History -->
+<div id="workoutHistoryPage" class="page">
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <h1>📊 Istoric Antrenamente</h1>
+            <div class="header-buttons">
+                <button id="backToSavedRoutes" class="btn btn-outline-primary">
+                    ← Înapoi la Rute Salvate
+                </button>
+                <button id="refreshWorkoutHistory" class="btn btn-outline-success">
+                    🔄 Actualizează
+                </button>
+                <button id="logoutBtn4" class="btn btn-outline-danger">
+                    Logout
+                </button>
+            </div>
+        </div>
+
+        <!-- Summary Stats -->
+        <div class="card">
+            <div class="card-header">
+                <h2>Statistici Generale</h2>
+            </div>
+            <div class="card-content">
+                <div class="workout-stats-grid">
+                    <div class="workout-stat">
+                        <div class="workout-stat-icon">🏃‍♂️</div>
+                        <div class="workout-stat-content">
+                            <div class="workout-stat-value" id="totalWorkoutCount">0</div>
+                            <div class="workout-stat-label">Total Antrenamente</div>
+                        </div>
+                    </div>
+                    <div class="workout-stat">
+                        <div class="workout-stat-icon">⏱️</div>
+                        <div class="workout-stat-content">
+                            <div class="workout-stat-value" id="totalWorkoutTime">0</div>
+                            <div class="workout-stat-label">Total Minute</div>
+                        </div>
+                    </div>
+                    <div class="workout-stat">
+                        <div class="workout-stat-icon">📅</div>
+                        <div class="workout-stat-content">
+                            <div class="workout-stat-value" id="averageWorkoutDuration">0</div>
+                            <div class="workout-stat-label">Durata Medie (min)</div>
+                        </div>
+                    </div>
+                    <div class="workout-stat">
+                        <div class="workout-stat-icon">🔥</div>
+                        <div class="workout-stat-content">
+                            <div class="workout-stat-value" id="workoutStreak">0</div>
+                            <div class="workout-stat-label">Zile Consecutive</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Workout Timeline -->
+        <div class="card">
+            <div class="card-header">
+                <h2>Istoric Antrenamente</h2>
+            </div>
+            <div class="card-content">
+                <div id="workoutTimeline" class="workout-timeline">
+                    <div class="workout-loading">
+                        <div class="loading-spinner"></div>
+                        <p>Se încarcă istoricul antrenamentelor...</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Empty State for Workout History -->
+        <div id="workoutHistoryEmptyState" class="empty-state hidden">
+            <div class="empty-state-icon">🏃‍♂️</div>
+            <h3>Nu ai încă antrenamente</h3>
+            <p>Începe primul tău workout pentru a vedea statisticile aici!</p>
+            <button id="startFirstWorkout" class="btn btn-primary">
+                Începe Primul Antrenament
+            </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<!-- Toast Container -->
+<div id="toastContainer" class="toast-container"></div>
+
+<script src="script.js"></script>
+</body>
