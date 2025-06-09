@@ -193,7 +193,7 @@ async function loadLeaderboard() {
     `;
 
     try {
-        const response = await fetch(`http://localhost:3000/api/leaderboard`, {
+        const response = await fetch(`http://localhost:3001/api/leaderboard`, {
             method: 'GET'
         });
 
