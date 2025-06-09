@@ -1,7 +1,6 @@
 // src/main/java/com/routeseeker/demo/exception/GlobalExceptionHandler.java
-package com.routeseeker.demo;
+package com.routeseeker.demo.exceptions;
 
-import com.routeseeker.demo.exceptions.UserNotFound;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.validation.FieldError;
@@ -13,15 +12,6 @@ import java.time.Instant;
 import java.util.Map;
 import java.util.stream.Collectors;
 
-/**
- * Prinde toate excepțiile aruncate din controllere
- * și întoarce un JSON simplu ↴
- * {
- *   "timestamp": "2025-06-09T19:50:34Z",
- *   "status": 404,
- *   "error":  "User not found"
- * }
- */
 @RestControllerAdvice
 public class GlobalExceptionHandler {
 

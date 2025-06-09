@@ -604,7 +604,7 @@ async function loadSavedRoutes() {
 
         let totalDistance = 0;
         try {
-            const distanceResponse = await fetch('http://localhost:3000/api/user/distance', {
+            const distanceResponse = await fetch('http://localhost:3001/api/user/distance', {
                 method: 'GET',
                 headers: {
                     'Content-Type': 'application/json',
@@ -612,9 +612,10 @@ async function loadSavedRoutes() {
                 }
             });
 
+
             if (distanceResponse.ok) {
                 const distanceData = await distanceResponse.json();
-                totalDistance = distanceData.totalDistance || 0;
+                totalDistance = Number(distanceData) || 0;
             } else {
                 totalDistance = savedRoutes.reduce((sum, r) => sum + r.totalLength, 0);
             }
@@ -723,7 +724,7 @@ async function completeWorkout(routeId) {
     };
 
     try {
-        const response = await fetch('http://localhost:3000/api/workouts', {
+        const response = await fetch('http://localhost:3001/api/workouts', {
             method: 'POST',
             headers: {
                 'Content-Type': 'application/json',
@@ -772,7 +773,7 @@ async function loadWorkoutHistory() {
     `;
 
     try {
-        const response = await fetch(`http://localhost:3000/api/workouts/user`, {
+        const response = await fetch(`http://localhost:3001/api/workouts/user`, {
             method: 'GET',
             headers: {
                 'Content-Type': 'application/json',
