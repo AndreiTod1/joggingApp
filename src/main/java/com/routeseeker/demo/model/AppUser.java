@@ -26,6 +26,9 @@ public class AppUser {
     @Column(name ="role" ,nullable = true)
     private String role; // ex: "ROLE_ADMIN,ROLE_USER"
 
+    @Column(name = "total_distance")
+    private Double totalDistance;
+
 
     public AppUser() {}
 
@@ -65,6 +68,13 @@ public class AppUser {
 
     public void setRole(String role) {
         this.role = role;
+    }
+
+    public Double getTotalDistance() {
+        return totalDistance;
+    }
+    public void setTotalDistance(Double totalDistance) {
+        this.totalDistance = totalDistance;
     }
 }
 

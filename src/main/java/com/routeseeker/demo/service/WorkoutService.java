@@ -6,8 +6,10 @@ import com.routeseeker.demo.exceptions.UserNotFound;
 import com.routeseeker.demo.model.AppUser;
 import com.routeseeker.demo.model.Workout;
 import com.routeseeker.demo.repository.AppUserRepository;
+import com.routeseeker.demo.repository.UserRepository;
 import com.routeseeker.demo.repository.WorkoutRepository;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -15,11 +17,12 @@ import java.util.Optional;
 import java.util.stream.Collectors;
 
 @Service
+@Transactional
 public class WorkoutService {
     private final WorkoutRepository workoutRepository;
     private final AppUserRepository appUserRepository;
 
-    public WorkoutService(WorkoutRepository workoutRepository, AppUserRepository appUserRepository) {
+    public WorkoutService(WorkoutRepository workoutRepository, AppUserRepository appUserRepository, UserRepository userRepository) {
         this.workoutRepository = workoutRepository;
         this.appUserRepository = appUserRepository;
     }
@@ -62,12 +65,23 @@ public class WorkoutService {
             throw new UserNotFound(workoutRequest.getUserId());
         }
 
+        AppUser user = appUser.get();
+
         Workout workout = new Workout();
         workout.setDistance(workoutRequest.getDistance());
         workout.setDuration(workoutRequest.getDuration());
         workout.setUser(appUser.get());
 
         Workout saved = workoutRepository.save(workout);
+
+        Double currentTotalDistance = user.getTotalDistance();
+        if (currentTotalDistance == null) {
+            currentTotalDistance = 0.0;
+        }
+        user.setTotalDistance(currentTotalDistance + workoutRequest.getDistance());
+
+        appUserRepository.save(user);
+
         return saved.getId();
     }
 }

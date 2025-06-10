@@ -22,10 +22,11 @@ public class DataInitializer implements CommandLineRunner {
     @Override
     @Transactional
     public void run(String... args) throws Exception {
+
         List<Map<String, Object>> cities = jdbc.queryForList("SELECT id, name FROM cities WHERE name IN (?, ?, ?, ?)", "Bucharest", "Cluj-Napoca", "Timisoara", "Iași");
 
         for (Map<String, Object> row : cities) {
-            Integer cityId = (Integer) row.get("id");
+            Long cityId = (Long) row.get("id");
             String cityName = (String) row.get("name");
 
             double baseLat, baseLng;
@@ -62,7 +63,7 @@ public class DataInitializer implements CommandLineRunner {
         jdbc.update("INSERT INTO graph_node(location_id) " + "SELECT id FROM locations ON CONFLICT DO NOTHING");
 
         for (Map<String, Object> row : cities) {
-            Integer cityId = (Integer) row.get("id");
+            Long cityId = (Long) row.get("id");
 
             List<Map<String, Object>> locs = jdbc.queryForList("SELECT id, latitude, longitude FROM locations WHERE city_id = ? ORDER BY id", cityId);
 
@@ -70,16 +71,16 @@ public class DataInitializer implements CommandLineRunner {
 
             for (int i = 0; i < locs.size(); i++) {
                 Map<String, Object> locA = locs.get(i);
-                int idA = (Integer) locA.get("id");
+                Long idA = (Long) locA.get("id");
                 double latA = (double)locA.get("latitude");
                 double lngA = (double)locA.get("longitude");
 
-                List<Pair<Integer, Double>> distances = new ArrayList<>();
+                List<Pair<Long, Double>> distances = new ArrayList<>();
 
                 for (int j = 0; j < locs.size(); j++) {
                     if (i == j) continue;
                     Map<String, Object> locB = locs.get(j);
-                    int idB = (Integer) locB.get("id");
+                    Long idB = (Long) locB.get("id");
                     double latB = (double)locB.get("latitude");
                     double lngB = (double)locB.get("longitude");
 
@@ -100,11 +101,11 @@ public class DataInitializer implements CommandLineRunner {
                 // take only k neighbors
                 int limit = Math.min(K, filteredDistances.size());
                 for (int idx = 0; idx < limit; idx++) {
-                    int idB = filteredDistances.get(idx).key();
+                    Long idB = filteredDistances.get(idx).key();
                     double dist = filteredDistances.get(idx).value();
 
-                    int src = Math.min(idA, idB);
-                    int tgt = Math.max(idA, idB);
+                    Long src = Math.min(idA, idB);
+                    Long tgt = Math.max(idA, idB);
                     jdbc.update("INSERT INTO graph_edge(source_id, target_id, distance) " + "VALUES (?, ?, ?) ON CONFLICT DO NOTHING", src, tgt, dist);
                 }
             }

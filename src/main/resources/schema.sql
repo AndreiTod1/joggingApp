@@ -73,7 +73,7 @@ CREATE TABLE IF NOT EXISTS workout
     duration INTEGER NOT NULL,
     date     TIMESTAMP NOT NULL DEFAULT NOW()
 );
-
+/**
 
 CREATE OR REPLACE FUNCTION trg_workout_update_user_on_insert()
     RETURNS TRIGGER AS
@@ -126,3 +126,5 @@ CREATE TRIGGER trg_saved_routes_before_delete
     ON saved_routes
     FOR EACH ROW
 EXECUTE FUNCTION trg_before_delete_saved_route();
+
+ */

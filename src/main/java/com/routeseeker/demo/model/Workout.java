@@ -1,5 +1,6 @@
 package com.routeseeker.demo.model;
 
+
 import jakarta.persistence.*;
 import jakarta.validation.constraints.NotNull;
 import org.hibernate.annotations.ColumnDefault;

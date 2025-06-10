@@ -29,8 +29,6 @@ public class Route {
     @Column(name = "user_id")
     private Long userId;
 
-
-
     public Route() {
     }
 
