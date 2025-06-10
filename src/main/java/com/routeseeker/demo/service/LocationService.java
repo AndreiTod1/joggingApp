@@ -19,4 +19,8 @@ public class LocationService {
     public List<Location> findAllLocationsByIdList(List<Long> locationIds) {
         return locationRepository.findAllById(locationIds);
     }
+
+    public List<Long> findAllLocationsByCityId(Long cityId) {
+        return locationRepository.findAllIdByCityId(cityId);
+    }
 }

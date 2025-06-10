@@ -15,6 +15,10 @@ public class GraphNode {
     @Column(name = "is_active")
     private Boolean isActive;
 
+    @OneToOne
+    @JoinColumn(name = "location_id", insertable = false, updatable = false)
+    private Location location;
+
     public GraphNode() {}
 
     public GraphNode(Long locationId, Boolean isActive) {
@@ -37,5 +41,17 @@ public class GraphNode {
     public void setIsActive(Boolean active) {
         isActive = active;
     }
+
+    public Location getLocation() {
+        return location;
+    }
+    public void setLocation(Location location) {
+        this.location = location;
+    }
+    public Long getCityId() {
+        return location != null ? location.getCityId() : null;
+    }
+
+
 }
 

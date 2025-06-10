@@ -11,7 +11,7 @@ import java.util.Optional;
 
 @Service
 public class DistanceService {
-    private UserRepository userRepository;
+    private final UserRepository userRepository;
     public DistanceService(UserRepository userRepository) {
         this.userRepository = userRepository;
     }

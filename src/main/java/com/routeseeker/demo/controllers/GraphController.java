@@ -34,12 +34,12 @@ public class GraphController {
      * @param distance total distance
      */
     @GetMapping(params = "distance")
-    public ResponseEntity<?> getCyclesByDistance(@RequestParam("distance") BigDecimal distance) {
+    public ResponseEntity<?> getCyclesByDistance(@RequestParam("distance") BigDecimal distance, @RequestParam("city_id") Long cityId) {
         if (distance.compareTo(BigDecimal.ZERO) <= 0) {
             return ResponseEntity.badRequest().body("Distance must be > 0.");
         }
 
-        Map<List<Long>,Double> rawCyclesMap = graphService.findCyclesByTotalDistance(distance);
+        Map<List<Long>,Double> rawCyclesMap = graphService.findKCyclesByTotalDistance(distance,20,cityId);
         List<List<Long>> rawCycles =new ArrayList<>(rawCyclesMap.keySet());
 
         List<Cycle> result = rawCycles.stream()

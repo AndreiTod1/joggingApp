@@ -340,7 +340,7 @@ async function generateRoutes() {
     }
 
     try {
-        const url = `http://localhost:3001/api/cycles?distance=${distanceInput}`;//&city_id=${cityId}`;
+        const url = `http://localhost:3001/api/cycles?distance=${distanceInput}&city_id=${cityId}`;
         const response = await fetch(url, {
             method: 'GET',
             headers: {
@@ -358,7 +358,6 @@ async function generateRoutes() {
         }
 
         const cycleList = await response.json();
-        console.log(cycleList);
 
         if (!Array.isArray(cycleList) || cycleList.length === 0) {
             showToast('Info', 'Nu s-a găsit nicio rută pentru parametrii dați.', 'info');

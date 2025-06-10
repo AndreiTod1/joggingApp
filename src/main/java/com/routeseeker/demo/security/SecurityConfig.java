@@ -47,8 +47,9 @@ public class SecurityConfig {
                         .requestMatchers("/webjars/**").permitAll()
                         // Authentication endpoints
                         .requestMatchers("/api/auth/**").permitAll()
+                        .requestMatchers("/api/cities").permitAll()
                         // Protected endpoints
-                        .requestMatchers("/api/ping/**").authenticated()
+                        .requestMatchers("/api/**").authenticated()
                         .anyRequest().permitAll()
                 )
                 .exceptionHandling(ex -> ex.authenticationEntryPoint(jwtAuthenticationEntryPoint))
