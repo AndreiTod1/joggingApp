@@ -48,6 +48,7 @@ public class SecurityConfig {
                         // Authentication endpoints
                         .requestMatchers("/api/auth/**").permitAll()
                         .requestMatchers("/api/cities").permitAll()
+                        .requestMatchers("/api/leaderboard").permitAll()
                         // Protected endpoints
                         .requestMatchers("/api/**").authenticated()
                         .anyRequest().permitAll()
