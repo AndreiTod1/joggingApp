@@ -1,8 +1,4 @@
-# proiect-java-sgbd
-proiect 10+++
+# jogging app
+Java web application, find jogging/walking routes in a city. Save your preferred routes and compete with other users.
 
 
-
-
-1. psql -U postgres -h localhost -p 5432 -c "CREATE DATABASE routeseeker;"
-2. 
