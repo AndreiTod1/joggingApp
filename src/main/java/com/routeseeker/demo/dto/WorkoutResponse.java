@@ -3,17 +3,13 @@ package com.routeseeker.demo.dto;
 import java.time.Instant;
 
 public class WorkoutResponse {
-    private Long id;
-    private Double distance;
-    private Integer duration;
-    private Instant date;
-    private Long userId;
+    private final Long id;
+    private final Double distance;
+    private final Integer duration;
+    private final Instant date;
+    private final Long userId;
 
-    public WorkoutResponse(Long id,
-                           Double distance,
-                           Integer duration,
-                           Instant date,
-                           Long userId) {
+    public WorkoutResponse(Long id, Double distance, Integer duration, Instant date, Long userId) {
         this.id = id;
         this.distance = distance;
         this.duration = duration;

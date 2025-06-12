@@ -39,7 +39,7 @@ public class GraphController {
             return ResponseEntity.badRequest().body("Distance must be > 0.");
         }
 
-        Map<List<Long>,Double> rawCyclesMap = graphService.findKCyclesByTotalDistance(distance,20,cityId);
+        Map<List<Long>,Double> rawCyclesMap = graphService.findKCyclesByTotalDistance(distance,10,cityId);
         List<List<Long>> rawCycles =new ArrayList<>(rawCyclesMap.keySet());
 
         List<Cycle> result = rawCycles.stream()
